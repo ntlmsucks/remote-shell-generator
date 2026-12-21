@@ -5,18 +5,19 @@ import os
 command = "msfvenom -p"
 
 def user_choice(options):
-    index = 0
+    while True:
+        index = 0
+        for item in options:
+            index += 1
+            print(f"{index}: {item}")
+        try:
+            user_input = int(input("Enter your choice: "))
+            if command == "msfvenom -p":
+                return f"{command} {options[user_input-1]}"
 
-    for item in options:
-        index += 1
-        print(f"{index}: {item}")
-
-    user_input = int(input("Enter your choice: "))
-
-    if command == "msfvenom -p":
-        return f"{command} {options[user_input-1]}"
-
-    return f"{command}/{options[user_input-1]}"
+            return f"{command}/{options[user_input-1]}"
+        except:
+            print(f"Input not ok! Try entering a number from 1-{len(options)}")
 
 
 
