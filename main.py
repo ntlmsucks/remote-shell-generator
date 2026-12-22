@@ -4,6 +4,12 @@ import os
 import socket
 import fcntl
 import struct
+import platform
+import sys
+
+if not platform.system() == "Linux":
+    print(f"{platform.system()} detected, this script only runs on linux, exiting...")
+    sys.exit(1)
 
 command = "msfvenom -p"
 
