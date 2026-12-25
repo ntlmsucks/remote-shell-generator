@@ -52,21 +52,6 @@ def user_choice(options, prompt):
             # Keep prompting until the user enters a valid menu number.
             print(f"Input not ok! Try entering a number from 1-{max_num}")
 
-
-def select_port():
-    """Prompt for a TCP port number and validate it is in the 1-65535 range."""
-    while True:
-        try:
-            user_input = int(input("Enter your desired port: "))
-            # Valid TCP ports are 1 through 65535.
-            if user_input > 0 and user_input < 65536:
-                return user_input
-            else:
-                raise ValueError("Port out of range")
-        except Exception:
-            print("Input not ok! Please enter a valid port number")
-
-
 def get_ip(interface):
     """Return the IPv4 address for a network interface, or None if unavailable.
 
