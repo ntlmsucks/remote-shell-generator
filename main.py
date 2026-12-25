@@ -23,7 +23,7 @@ if not platform.system() == "Linux":
 command = "msfvenom -p"
 
 
-def user_choice(options):
+def user_choice(options, prompt):
     """Prompt the user to choose from a list of options and extend the command.
 
     The first selection is appended as the payload name (after `-p`), and later
@@ -31,21 +31,21 @@ def user_choice(options):
     """
     while True:
         # Display a numbered menu of the available options.
-        index = 0
-        for item in options:
-            index += 1
-            print(f"{index}: {item}")
+        if type(options) != range:
+            max_num = len(options)
+            index = 0
+            for item in options:
+                index += 1
+                print(f"{index}: {item}")
+        else:
+            max_num = options.stop
         try:
-            user_input = int(input("Enter your choice: "))
+            user_input = int(input(prompt))
             # The initial choice completes the `-p <payload>` portion of the command.
-            if command == "msfvenom -p":
-                return f"{command} {options[user_input - 1]}"
-
-            # Subsequent choices extend the payload path (e.g. x64/shell_reverse_tcp).
-            return f"{command}/{options[user_input - 1]}"
+            return user_input
         except Exception:
             # Keep prompting until the user enters a valid menu number.
-            print(f"Input not ok! Try entering a number from 1-{len(options)}")
+            print(f"Input not ok! Try entering a number from 1-{max_num}")
 
 
 def select_port():
@@ -85,18 +85,23 @@ def get_ip(interface):
 
 # Step 1: Choose target operating system.
 options = ["linux", "windows"]
-command = user_choice(options)
+command = f'{command} {user_choice(options, "Enter your choice: ")}/'
+print(command)
+sys.exit()
 
 # Step 2: Choose target architecture.
 options = ["x64", "x86"]
-command = user_choice(options)
+command = user_choice(options, "Enter your choice: ")
 
 # Step 3: Choose payload type.
 options = ["shell_reverse_tcp", "shell_bind_tcp"]
-command = user_choice(options)
+command = user_choice(options, "Enter your choice: ")
 
 # Step 4: Choose the local/remote port used by the payload.
-port = select_port()
+options = range(1,65535)
+port = user_choice(options, "Enter your desired port: ")
+print(port)
+sys.exit()
 
 # Step 5: List available network interfaces and let the user pick one with an IPv4 address.
 interfaces = os.listdir("/sys/class/net/")
