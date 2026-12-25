@@ -95,7 +95,9 @@ port = user_choice(options, "Enter your desired port: ")
 # Step 5: List available network interfaces and let the user pick one with an IPv4 address.
 interfaces = os.listdir("/sys/class/net/")
 for index, item in enumerate(interfaces, start=1):
-    print(f"{index}: {item}")
+    ip = get_ip(item)
+    if ip:
+        print(f"{index}: {item}")
 
 while True:
     try:
