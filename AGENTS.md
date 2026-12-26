@@ -101,5 +101,4 @@ Keep `.github/workflows/security.yml` in sync when dependencies change.
 
 Load `.opencode/skills/msfvenom-payload-review` when changing payload selection
 or command construction, and `.opencode/skills/security-ci-guard` before
-finalizing changes to `main.py` or the security workflow (once those skills are
-created).
+finalizing changes to `main.py` or the security workflow.
