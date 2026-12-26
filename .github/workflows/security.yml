@@ -1,0 +1,42 @@
+
+name: Security Checks
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+jobs:
+  security:
+    name: Security Analysis
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install bandit pip-audit
+
+        # 1: scan for python security vulnerabilities
+      - name: Bandit security scan
+        run: bandit -r . -ll
+
+        # 2: scan for dependency vulnerabilities
+      - name: Dependency audit
+        run: pip-audit
+        
+        # 3: scan for leaked secrets
+      - name: Secret detection
+        uses: gitleaks/gitleaks-action@v2
+
