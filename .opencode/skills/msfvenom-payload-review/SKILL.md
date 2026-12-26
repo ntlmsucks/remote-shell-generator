@@ -6,7 +6,7 @@ description: Verify msfvenom payload names, required options, OS/arch/format map
 # msfvenom Payload Review
 
 Use when touching `main.py`'s menu options, payload/option assembly, or printed
-command. Speed is this project's primary goal (`vision.md`): validation exists to
+command. Speed is this project's primary goal (`VISION.md`): validation exists to
 make the first generated command work, not to add prompts or options to the CLI.
 
 ## Rules

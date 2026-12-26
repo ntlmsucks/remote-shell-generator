@@ -104,7 +104,7 @@ extra prompts into the normal flow. An explicit `--dry-run` flag can exist for
 inspection without being required.
 
 ### 4. Keep the documentation short
-`README.md` stays a quick-start guide with an authorized-use note; `vision.md`
+`README.md` stays a quick-start guide with an authorized-use note; `VISION.md`
 explains why speed is the priority and where the boundaries are.
 
 ## Definition of done for any change
