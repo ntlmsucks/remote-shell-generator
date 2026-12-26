@@ -12,6 +12,21 @@ import fcntl
 import struct
 import platform
 import sys
+import subprocess
+
+try:
+    result = subprocess.run(
+        ["msfvenom", "--version"],
+        capture_output=True,
+        text=True,
+        timeout=5
+    )
+except FileNotFoundError:
+    print("msfvenom is NOT installed")
+    sys.exit(1)
+except subprocess.TimeoutExpired:
+    print("Command timed out")
+    sys.exit(1)
 
 # This tool relies on Linux-specific interfaces (e.g. /sys/class/net and ioctl),
 # so exit early on unsupported platforms.
