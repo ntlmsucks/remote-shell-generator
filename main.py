@@ -112,6 +112,11 @@ for index, item in enumerate(options, start=1):
     ip = get_ip(item)
     if not ip:
         options.remove(item)
+
+if not options:
+    print("Error: no interface had an IP address")
+    sys.exit(1)
+
 choice = user_choice(options, "Choose your interface: ")
 ip = get_ip(options[choice])
 
