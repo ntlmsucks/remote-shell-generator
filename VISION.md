@@ -60,57 +60,65 @@ This is a speed-focused learning and lab utility, not an evasion framework.
    strings; never execute a generated payload; keep generated binaries out of
    git via `.gitignore`. Cheap preflight checks (`msfvenom`, Linux host,
    IPv4 interfaces) fail fast before anything is written.
-5. **CI as a gate.** Bandit (`-ll`), pip-audit, gitleaks, and automated tests
-   must stay green on every PR to `main`; thresholds are not weakened to pass
-   a check. Verification is a developer/CI concern, not extra work for the
-   person generating a shell.
-6. **Simplicity.** Keep `main.py` small and readable; add structure only when
-   complexity genuinely demands it, and never at the cost of the fast flow.
+5. **CI as a gate.** Require the Security Analysis job to pass before
+   merging. Keep the existing security thresholds in place.
+6. **Simplicity.** Keep `main.py` small and readable.
 
-## Current state
+## Current behavior
 
-- `main.py`: fast interactive 5-step CLI, `user_choice()` input validation,
-  `get_ip()` via `ioctl`, `msfvenom --version` preflight, argv-based
-  `subprocess.run()`, writes `shell.<format>` and prints the equivalent command.
-- `README.md`: usage overview; `.gitignore`: `*.elf`, `*.exe`.
-- `.github/workflows/security.yml`: Bandit, pip-audit, gitleaks.
-- `.agents/skills/`: project-local skills for payload-command review
-  and security CI hygiene.
-- No runtime dependencies, no test suite yet.
-- Known correctness gaps that currently cost the user time: `RHOST` used where
-  `LHOST`/`LPORT` belong, `operating_system == "linux"` never matching
-  `"linux/"`, list mutation while iterating over interfaces, and port-range
-  boundary mismatch.
+[main.py](main.py) uses the Python standard library. The interactive flow
+requires Linux and an installed `msfvenom`. Help (`-h`, `--help`) and
+`--version` exit before preflight or prompts. Unknown options return status 2.
 
-## Direction
+The menus accept ports from 1 through 65535 and list interfaces with IPv4
+addresses. The script writes `shell.elf` or `shell.exe` and prints the
+equivalent command after success. Both file types are ignored by Git.
 
-### 1. Make every choice produce a working command on the first try
-Validate payload names and required options against `msfvenom --payload-options`
-(or a checked-in matrix when msfvenom is unavailable), and fix the OS/arch/format
-mapping and interface enumeration bugs. Speed comes from never having to debug
-or look up a generated command.
+## Security checks
 
-### 2. Keep the interactive path fast while making it testable
-Add pytest tests with stubbed `input()`, `subprocess.run()`, and
-`fcntl.ioctl()` so all menu branches, invalid inputs, and missing-interface
-cases run in CI without invoking `msfvenom` or producing real payloads. Any
-future convenience (e.g. defaults you can accept with Enter, or optional
-non-interactive flags) must keep the default experience as quick as today's.
+The [workflow](.github/workflows/security.yml) runs on pull requests targeting
+`main` and pushes to `main`. It has no automated CLI test step.
 
-### 3. Harden generation without adding steps
-Keep the dry-run command preview authoritative, surface `msfvenom` stderr
-clearly on failure, and handle existing output files safely — without inserting
-extra prompts into the normal flow. An explicit `--dry-run` flag can exist for
-inspection without being required.
+| Check | What it covers | Limits |
+| --- | --- | --- |
+| `bandit -r . -ll` | Scans Python code for risky patterns of medium or high severity. | Low-severity findings do not block CI. Static analysis cannot verify runtime behavior. |
+| `pip-audit` | Checks installed Python packages in the CI environment against known vulnerabilities. | It does not assess system tools such as `msfvenom` or undisclosed vulnerabilities. |
+| Gitleaks | Checks Git changes for potential secrets using detection rules. Checkout fetches full history. | Rules can miss secrets or flag harmless text. A match alone cannot establish whether a credential is active. |
 
-### 4. Keep the documentation short
-`README.md` stays a quick-start guide with an authorized-use note; `VISION.md`
-explains why speed is the priority and where the boundaries are.
+[All three steps passed](https://github.com/ntlmsucks/remote-shell-generator/actions/runs/52141288953)
+in one run. Separate runs failed at the
+[Bandit step](https://github.com/ntlmsucks/remote-shell-generator/actions/runs/51934874053)
+and the [Gitleaks step](https://github.com/ntlmsucks/remote-shell-generator/actions/runs/51954489177).
+No failed pip-audit step was found in the workflow runs reviewed for #42.
+A failed step alone does not establish the cause.
+
+## Agent review and human approval
+
+Follow [AGENTS.md](AGENTS.md) for the full review process.
+
+- Use [msfvenom-payload-review](.agents/skills/msfvenom-payload-review/SKILL.md)
+  when changing payload selection or command construction.
+- Use [security-ci-guard](.agents/skills/security-ci-guard/SKILL.md) before
+  finalizing changes to `main.py` or the security workflow.
+
+Show the diff and check results to the user. Record findings, fixes, skipped
+checks and remaining uncertainty in the PR description without sensitive data.
+Keep explicit human approval to push and open the PR in the review conversation.
+Create AI-assisted PRs and issues with the `ai-assisted` label and the line
+`AI-assisted contribution.` in the body. Record separate explicit human
+approval to merge in the conversation or PR before merging.
+
+## Planned work
+
+- Add automated dry-run tests for menu choices and error paths using stubbed
+  input, subprocesses and interface queries. Run them in CI.
+- Improve error reporting and protect existing output files from accidental
+  overwrites. Consider an optional `--dry-run` flag for previewing commands.
 
 ## Definition of done for any change
 
 - The interactive happy path is no slower than before.
-- `bandit -r . -ll`, `pip-audit`, gitleaks, and tests pass unchanged.
+- `bandit -r . -ll`, `pip-audit`, and Gitleaks pass at existing thresholds.
 - Dry-run tests cover the affected menu branches and error paths.
 - The printed command matches the executed argv and uses valid msfvenom options.
 - No payload binaries or sensitive host details are committed.
