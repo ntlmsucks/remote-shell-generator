@@ -107,11 +107,11 @@ options = range(1,65535)
 port = user_choice(options, "Enter your desired port: ")
 
 # Step 5: List available network interfaces and let the user pick one with an IPv4 address.
-options = os.listdir("/sys/class/net/")
-for index, item in enumerate(options, start=1):
-    ip = get_ip(item)
-    if not ip:
-        options.remove(item)
+all_options = os.listdir("/sys/class/net/")
+options = []
+for item in all_options:
+    if get_ip(item):
+        options.append(item)
 
 if not options:
     print("Error: no interface had an IP address")
