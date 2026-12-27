@@ -6,6 +6,7 @@ and network interface, then builds and runs an `msfvenom` command to produce
 an ELF payload named `shell.elf`.
 """
 
+import argparse
 import os
 import socket
 import fcntl
@@ -13,6 +14,15 @@ import struct
 import platform
 import sys
 import subprocess
+
+__version__ = "0.1.0"
+
+parser = argparse.ArgumentParser(
+    description="Run Remote Shell Generator interactively.",
+    allow_abbrev=False,
+)
+parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+parser.parse_args()
 
 try:
     result = subprocess.run(
