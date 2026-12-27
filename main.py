@@ -69,6 +69,9 @@ def user_choice(options, prompt):
 
         except EOFError:
             sys.exit("Input closed.")
+        except KeyboardInterrupt:
+            print("\nCancelled.", file=sys.stderr)
+            sys.exit(130)
         except ValueError:
             # Keep prompting until the user enters a valid menu number.
             print(f"Input not ok! Try entering a number from 1-{max_num}")
