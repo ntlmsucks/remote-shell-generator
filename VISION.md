@@ -74,7 +74,7 @@ This is a speed-focused learning and lab utility, not an evasion framework.
   `subprocess.run()`, writes `shell.<format>` and prints the equivalent command.
 - `README.md`: usage overview; `.gitignore`: `*.elf`, `*.exe`.
 - `.github/workflows/security.yml`: Bandit, pip-audit, gitleaks.
-- Planned `.opencode/skills/`: project-local skills for payload-command review
+- `.agents/skills/`: project-local skills for payload-command review
   and security CI hygiene.
 - No runtime dependencies, no test suite yet.
 - Known correctness gaps that currently cost the user time: `RHOST` used where

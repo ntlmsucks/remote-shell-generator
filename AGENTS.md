@@ -87,10 +87,14 @@ Keep `.github/workflows/security.yml` in sync when dependencies change.
 > bypass actors. Do not try to bypass this with admin credentials or tokens;
 > open a PR instead.
 
-- Fetch `origin/main` before branching (`git fetch origin`), so the PR diff is
-  only your change and `gh pr create` has valid base/head SHAs.
-- Branch off `main` (`docs/...`, `fix/...`, `feat/...`, `ci/...`); never commit
-  or force-push directly to `main`.
+- Before editing files for each new task, run `git fetch origin` and check out
+  a fresh branch from `origin/main` (e.g. `docs/...`, `fix/...`, `feat/...`, or
+  `ci/...`). Keep revisions for the same task on that branch. Never commit or
+  push directly to `main`.
+- After verification, show the user the changes and check results. Wait for
+  explicit user approval before pushing the branch and opening a PR. Once
+  approved, push the branch and create the PR against `main` with the required
+  AI label and disclosure. PR approval does not authorize merging.
 - Use conventional commit messages matching history: `feat:`, `fix:`, `docs:`,
   `refactor:`, `ci:`, `test:`.
 - Keep PRs small and single-purpose; state what changed and what was verified.
@@ -99,6 +103,6 @@ Keep `.github/workflows/security.yml` in sync when dependencies change.
 
 ## Skills
 
-Load `.opencode/skills/msfvenom-payload-review` when changing payload selection
-or command construction, and `.opencode/skills/security-ci-guard` before
+Load `.agents/skills/msfvenom-payload-review` when changing payload selection
+or command construction, and `.agents/skills/security-ci-guard` before
 finalizing changes to `main.py` or the security workflow.

@@ -1,5 +1,5 @@
 ---
-name: msfvenom Payload Review
+name: msfvenom-payload-review
 description: Verify msfvenom payload names, required options, OS/arch/format mapping, and generated command correctness for main.py; use when changing payload selection or command construction.
 ---
 

@@ -1,5 +1,5 @@
 ---
-name: Security CI Guard
+name: security-ci-guard
 description: Run and interpret this repo's security CI checks (Bandit, pip-audit, gitleaks) and enforce safe subprocess/artifact hygiene; use before finalizing changes to main.py or the security workflow.
 ---
 
