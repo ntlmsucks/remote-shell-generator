@@ -121,7 +121,7 @@ choice = user_choice(options, "Choose your interface: ")
 ip = get_ip(options[choice])
 
 # Step 6: Chosoe file format output based on operating system chosen
-if operating_system == "linux":
+if operating_system == "linux/":
     file_format = "elf"
 else:
     file_format = "exe"
