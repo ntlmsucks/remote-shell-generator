@@ -1,7 +1,7 @@
 # Agent instructions
 
 This is a small, speed-first helper for generating basic `msfvenom` shells in
-authorized labs, CTFs, and training. Read `vision.md` before changing anything:
+authorized labs, CTFs, and training. Read `VISION.md` before changing anything:
 **speed is the primary goal** — no cheatsheet lookup, no slow wizard, no feature
 bloat. Correctness and CI checks exist to protect that speed.
 
@@ -21,7 +21,7 @@ bloat. Correctness and CI checks exist to protect that speed.
 
 ## Read first
 
-- `vision.md` — purpose, scope boundaries, principles, definition of done
+- `VISION.md` — purpose, scope boundaries, principles, definition of done
 - `README.md` — what the tool does
 - `main.py` — the entire application
 - `.github/workflows/security.yml` — the CI gate
