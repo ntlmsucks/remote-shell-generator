@@ -9,7 +9,6 @@ an ELF payload named `shell.elf`.
 import argparse
 import os
 import socket
-import fcntl
 import struct
 import platform
 import sys
@@ -24,6 +23,11 @@ parser = argparse.ArgumentParser(
 parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
 parser.parse_args()
 
+if platform.system() != "Linux":
+    sys.exit("This script only runs on Linux.")
+
+import fcntl
+
 try:
     result = subprocess.run(
         ["msfvenom", "--version"],
@@ -36,12 +40,6 @@ except FileNotFoundError:
     sys.exit(1)
 except subprocess.TimeoutExpired:
     print("Command timed out")
-    sys.exit(1)
-
-# This tool relies on Linux-specific interfaces (e.g. /sys/class/net and ioctl),
-# so exit early on unsupported platforms.
-if not platform.system() == "Linux":
-    print(f"{platform.system()} detected, this script only runs on linux, exiting...")
     sys.exit(1)
 
 def user_choice(options, prompt):
@@ -69,7 +67,9 @@ def user_choice(options, prompt):
             else:
                 raise ValueError("User input out of range")
 
-        except Exception:
+        except EOFError:
+            sys.exit("Input closed.")
+        except ValueError:
             # Keep prompting until the user enters a valid menu number.
             print(f"Input not ok! Try entering a number from 1-{max_num}")
 
