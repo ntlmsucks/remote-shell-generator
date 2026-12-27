@@ -44,3 +44,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Run CLI acceptance tests
+        run: python -m unittest discover -s tests

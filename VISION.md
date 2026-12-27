@@ -77,7 +77,8 @@ equivalent command after success. Both file types are ignored by Git.
 ## Security checks
 
 The [workflow](.github/workflows/security.yml) runs on pull requests targeting
-`main` and pushes to `main`. It has no automated CLI test step.
+`main` and pushes to `main`. It also runs [CLI tests](tests/test_cli.py) for help,
+version, unknown flags, EOF and keyboard interruption.
 
 | Check | What it covers | Limits |
 | --- | --- | --- |
