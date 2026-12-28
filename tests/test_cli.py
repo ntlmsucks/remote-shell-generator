@@ -46,6 +46,20 @@ class CliTests(unittest.TestCase):
             code = 1
         return code, stdout.getvalue(), stderr.getvalue()
 
+    def test_import_has_no_side_effects(self):
+        with (
+            patch("sys.argv", [str(SCRIPT), "--invalid"]),
+            patch("builtins.input") as prompt,
+            patch("subprocess.run") as run,
+            patch("builtins.open") as files,
+        ):
+            module = runpy.run_path(str(SCRIPT))
+
+        self.assertTrue(callable(module["main"]))
+        prompt.assert_not_called()
+        run.assert_not_called()
+        files.assert_not_called()
+
     def test_help(self):
         code, out, err = self.run_cli("--help")
         self.assertEqual((code, err), (0, ""))
