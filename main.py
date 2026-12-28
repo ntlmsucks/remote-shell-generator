@@ -1,10 +1,5 @@
 #!/bin/python3
-"""Interactive helper script for generating a Linux reverse/bind shell payload.
-
-This script prompts the user for target OS, architecture, payload type, port,
-and network interface, then builds and runs an `msfvenom` command to produce
-an ELF payload named `shell.elf`.
-"""
+"""Interactive msfvenom wrapper for Linux and Windows shell payloads."""
 
 import argparse
 import os
@@ -43,11 +38,7 @@ except subprocess.TimeoutExpired:
     sys.exit(1)
 
 def user_choice(options, prompt):
-    """Prompt the user to choose from a list of options and extend the command.
-
-    The first selection is appended as the payload name (after `-p`), and later
-    selections are appended as path segments separated by `/`.
-    """
+    """Return a zero-based menu index or the number entered for a numeric prompt."""
     numeric = isinstance(options, range)
     max_num = options.stop if numeric else len(options)
     while True:
