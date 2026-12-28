@@ -1,11 +1,11 @@
 ---
 name: security-ci-guard
-description: Run and interpret this repo's security CI checks (Bandit, pip-audit, gitleaks) and enforce safe subprocess/artifact hygiene; use before finalizing changes to main.py or the security workflow.
+description: Run and interpret this repo's security CI checks (Bandit, pip-audit, gitleaks) and enforce safe subprocess/artifact hygiene; use before finalizing changes to shellgen.py or the security workflow.
 ---
 
 # Security CI Guard
 
-Use before finishing changes to `main.py` or `.github/workflows/security.yml`,
+Use before finishing changes to `shellgen.py` or `.github/workflows/security.yml`,
 and whenever a security check fails in CI. This project is authorized lab/CTF
 tooling; its own security posture should stay clean.
 

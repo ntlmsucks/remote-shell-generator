@@ -23,7 +23,7 @@ bloat. Correctness and CI checks exist to protect that speed.
 
 - `VISION.md` — purpose, scope boundaries, principles, definition of done
 - `README.md` — what the tool does
-- `main.py` — the entire application
+- `shellgen.py` — the entire application
 - `.github/workflows/security.yml` — the CI gate
 
 ## Scope and speed guardrails
@@ -34,7 +34,7 @@ bloat. Correctness and CI checks exist to protect that speed.
   advanced `msfvenom` options, encoders, obfuscation, or evasion features.
 - Do not add listener/handler automation, target scanning, post-exploitation,
   or cross-platform generator support.
-- Prefer small, focused diffs over refactors that make `main.py` harder to read
+- Prefer small, focused diffs over refactors that make `shellgen.py` harder to read
   top to bottom.
 
 ## Safety rules
@@ -49,7 +49,7 @@ bloat. Correctness and CI checks exist to protect that speed.
 - This tool is for authorized testing only; don't help build anything outside
   that scope.
 
-## Code rules (`main.py`)
+## Code rules (`shellgen.py`)
 
 - Generator host is Linux (`/sys/class/net`, `SIOCGIFADDR`); keep the platform
   guard and the `msfvenom` preflight check.
@@ -118,4 +118,4 @@ Reviewing the changes and authorizing the merge are separate decisions.
 
 Load `.agents/skills/msfvenom-payload-review` when changing payload selection
 or command construction, and `.agents/skills/security-ci-guard` before
-finalizing changes to `main.py` or the security workflow.
+finalizing changes to `shellgen.py` or the security workflow.

@@ -62,11 +62,11 @@ This is a speed-focused learning and lab utility, not an evasion framework.
    IPv4 interfaces) fail fast before anything is written.
 5. **CI as a gate.** Require the Security Analysis job to pass before
    merging. Keep the existing security thresholds in place.
-6. **Simplicity.** Keep `main.py` small and readable.
+6. **Simplicity.** Keep `shellgen.py` small and readable.
 
 ## Current behavior
 
-[main.py](main.py) uses the Python standard library. The interactive flow
+[shellgen.py](shellgen.py) uses the Python standard library. The interactive flow
 requires Linux and an installed `msfvenom`. Help (`-h`, `--help`) and
 `--version` exit before preflight or prompts. Unknown options return status 2.
 
@@ -100,7 +100,7 @@ Follow [AGENTS.md](AGENTS.md) for the full review process.
 - Use [msfvenom-payload-review](.agents/skills/msfvenom-payload-review/SKILL.md)
   when changing payload selection or command construction.
 - Use [security-ci-guard](.agents/skills/security-ci-guard/SKILL.md) before
-  finalizing changes to `main.py` or the security workflow.
+  finalizing changes to `shellgen.py` or the security workflow.
 
 Show the diff and check results to the user. Record findings, fixes, skipped
 checks and remaining uncertainty in the PR description without sensitive data.
