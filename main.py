@@ -48,25 +48,17 @@ def user_choice(options, prompt):
     The first selection is appended as the payload name (after `-p`), and later
     selections are appended as path segments separated by `/`.
     """
+    numeric = isinstance(options, range)
+    max_num = options.stop if numeric else len(options)
     while True:
-        # Display a numbered menu of the available options.
-        if type(options) != range:
-            max_num = len(options)
-            index = 0
-            for item in options:
-                index += 1
+        if not numeric:
+            for index, item in enumerate(options, start=1):
                 print(f"{index}: {item}")
-        else:
-            max_num = options.stop
         try:
             user_input = int(input(prompt))
-            
-            if user_input <= max_num and user_input > 0:
-                if type(options) == range: return user_input
-                else: return user_input - 1
-            else:
+            if not 1 <= user_input <= max_num:
                 raise ValueError("User input out of range")
-
+            return user_input if numeric else user_input - 1
         except EOFError:
             sys.exit("Input closed.")
         except KeyboardInterrupt:
