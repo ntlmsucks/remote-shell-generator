@@ -1,49 +1,53 @@
 # Remote Shell Generator
 
-Remote Shell Generator is a Python command-line tool for cybersecurity students
-working in authorized labs and CTFs. It replaces repeated lookups of
-`msfvenom` syntax with a short numbered menu. The goal is to reduce typing
-errors and let students compare their choices with the command printed after
-a successful run.
+Remote Shell Generator is a Python command-line wrapper for `msfvenom`.
+It puts common reverse and bind shell choices in a short numbered menu
+so users can skip manual syntax lookups in authorized labs and CTFs.
 
-**Use only in environments where you have explicit permission to test.**
-The script writes an executable file. It never runs that file.
+Use it only in environments where you have permission to test.
 
 ## Requirements and installation
 
-The Python code uses only the standard library. The project tests run on
-Python 3.12. With Git and Python 3 installed, clone the repository and check
-the CLI from the project directory.
+The Python script uses only the standard library. Clone the repository
+and run the information commands from its root directory.
 
-```bash
+```sh
 git clone https://github.com/ntlmsucks/remote-shell-generator.git
 cd remote-shell-generator
 python3 main.py --help
 python3 main.py --version
 ```
 
-These two commands exit before the environment checks. Interactive mode
-requires a Linux host with `msfvenom` on the executable search path, an IPv4
-interface visible through `/sys/class/net` and a writable working directory.
-The script uses Linux's `SIOCGIFADDR` ioctl to read interface addresses.
+Python 3.12 is the version used in CI. Both commands above exit before
+the Linux and external dependency checks.
 
-## Usage and options
+Interactive mode requires a Linux host, access to Linux network interfaces,
+and the external `msfvenom` executable. The host requirement applies even
+when Windows is selected in the menu.
+
+The menu asks for the target system (Linux or Windows), architecture
+(x64 or x86 for Linux only), shell type (reverse or bind), port (1–65535)
+and local IPv4 interface. The script lists interfaces from `/sys/class/net`
+and checks their IPv4 addresses with `SIOCGIFADDR`.
+
+The working directory must be writable. The script writes `shell.elf` for
+Linux or `shell.exe` for Windows. On success it prints the equivalent
+command. It never runs the generated file.
+
+> **Overwrite warning**
+> The script opens its output file in the current directory before generation
+> completes. An existing file with the same name can be truncated even if
+> generation fails.
+
+## Command-line options
 
 | Option | Behavior |
 | --- | --- |
-| `-h`, `--help` | Print usage and available flags, then exit. |
-| `--version` | Print the script version, then exit. |
-| No flags | Check the environment and start the interactive menu. |
+| `-h`, `--help` | Print usage and the available flags, then exit. |
+| `--version` | Print the script name and version, then exit. |
+| No arguments | Run startup checks and open the interactive menu. |
 
-![Terminal showing help and version output from main.py](docs/cli.png)
-
-The menu covers the target operating system (Linux or Windows), architecture
-(x64 or x86 for Linux only), shell type (reverse or bind), port (1–65535)
-and local IPv4 interface. Invalid numbers repeat the current prompt.
-
-**Existing files can be overwritten.** The script opens `shell.elf` for Linux
-or `shell.exe` for Windows in the current directory before generation starts.
-A failed run can leave an empty or incomplete file.
+![Help and version output from main.py, showing both supported flags and version 0.1.0](docs/cli.png)
 
 ## Program flow
 
@@ -51,34 +55,34 @@ A failed run can leave an empty or incomplete file.
 flowchart TD
     A[Parse arguments] --> B{Arguments}
     B -->|Help or version| C[Print information and exit 0]
-    B -->|Unknown option| D[Print usage error and exit 2]
-    B -->|None| E{Linux host and preflight complete?}
-    E -->|No| F[Report environment error and exit 1]
-    E -->|Yes| G[Collect and validate menu choices]
-    G -->|Invalid number| G
-    G -->|EOF or Ctrl+C| H[Stop prompting and exit 1 or 130]
-    G -->|No IPv4 interface| F
-    G -->|Valid choices| I[Write output file]
-    I -->|Success| J[Print command and exit 0]
-    I -->|Failure| K[Exit with an error]
+    B -->|Unknown argument| D[Print usage error and exit 2]
+    B -->|None| E{Linux host?}
+    E -->|No| F[Report error and exit 1]
+    E -->|Yes| G{Dependency check}
+    G -->|Missing or timed out| F
+    G -->|Command returned| H[Prompt for input]
+    H -->|Invalid number| H
+    H -->|Input closed| F
+    H -->|Ctrl+C| I[Cancel and exit 130]
+    H -->|No IPv4 interfaces| F
+    H -->|Selections complete| J[Open output file and run generator]
+    J -->|Success| K[Print command and exit]
+    J -->|Failure| L[Python raises an exception]
 ```
-
-At a prompt, end of input (EOF) closes the script with status **1**.
-Pressing Ctrl+C cancels with status **130**. Some filesystem and subprocess
-errors can still produce a Python traceback.
 
 ## Verification
 
-Run the five [CLI tests](tests/test_cli.py) on Linux from the repository root.
+Run the CLI tests from the repository root with Python 3.12.
 
-```bash
+```sh
 python3 -m unittest discover -s tests
 ```
 
-The tests check help, version, unknown flags, EOF and Ctrl+C. They mock
-external commands, input, network access and output files. The
-[GitHub Actions workflow](.github/workflows/security.yml) runs them alongside
-Bandit, pip-audit and Gitleaks on pull requests to `main`.
+The [tests](tests/test_cli.py) check help, version, unknown arguments,
+closed input, and keyboard interruption. They mock external commands,
+network queries, and file access. They do not verify generated files.
 
-See [VISION.md](VISION.md) for project goals, limitations and planned work,
-and [AGENTS.md](AGENTS.md) for contribution and review instructions.
+The [security workflow](.github/workflows/security.yml) also runs Bandit,
+pip-audit, and Gitleaks on pull requests to `main` and pushes to `main`.
+See [VISION.md](VISION.md) for project scope and [AGENTS.md](AGENTS.md)
+for contribution and review guidelines.
