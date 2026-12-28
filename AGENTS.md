@@ -101,6 +101,19 @@ Keep `.github/workflows/security.yml` in sync when dependencies change.
 - **Apply `--label ai-assisted` when creating every PR** (see mandatory
   disclosure above). Do not merge without explicit approval.
 
+## Human review checklist
+
+Every PR body must include the **Human review** section from the
+[PR template](.github/pull_request_template.md), including PRs created with
+`gh pr create --body` or `--body-file`. Include both checkboxes unchecked
+at creation. Only a human reviewer may check them.
+
+- [ ] Changes and verification reviewed
+- [ ] Merge explicitly approved
+
+Preserve the checklist, its current state and reviewer notes when editing a PR.
+Reviewing the changes and authorizing the merge are separate decisions.
+
 ## Skills
 
 Load `.agents/skills/msfvenom-payload-review` when changing payload selection
