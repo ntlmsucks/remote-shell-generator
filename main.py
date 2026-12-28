@@ -14,17 +14,17 @@ __version__ = "0.1.0"
 
 def user_choice(options, prompt):
     """Return a zero-based menu index or the number entered for a numeric prompt."""
-    numeric = isinstance(options, range)
-    max_num = options.stop if numeric else len(options)
+    is_range = isinstance(options, range)
+    max_num = options.stop if is_range else len(options)
     while True:
-        if not numeric:
+        if not is_range:
             for index, item in enumerate(options, start=1):
                 print(f"{index}: {item}")
         try:
             user_input = int(input(prompt))
             if not 1 <= user_input <= max_num:
                 raise ValueError("User input out of range")
-            return user_input if numeric else user_input - 1
+            return user_input if is_range else user_input - 1
         except EOFError:
             sys.exit("Input closed.")
         except KeyboardInterrupt:
