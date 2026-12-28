@@ -14,8 +14,8 @@ and run the information commands from its root directory.
 ```sh
 git clone https://github.com/ntlmsucks/remote-shell-generator.git
 cd remote-shell-generator
-python3 main.py --help
-python3 main.py --version
+python3 shellgen.py --help
+python3 shellgen.py --version
 ```
 
 Python 3.12 is the version used in CI. Both commands above exit before
@@ -38,7 +38,10 @@ when Windows is selected in the menu.
 | `--version` | Print the script name and version, then exit. |
 | No arguments | Run startup checks and open the interactive menu. |
 
-![Help and version output from main.py, showing both supported flags and version 0.1.0](docs/cli.png)
+```text
+$ python3 shellgen.py --version
+shellgen.py 0.1.0
+```
 
 ## Program flow
 

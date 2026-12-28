@@ -7,7 +7,7 @@ from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
-SCRIPT = Path(__file__).resolve().parents[1] / "main.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "shellgen.py"
 
 
 class CliTests(unittest.TestCase):
@@ -67,7 +67,7 @@ class CliTests(unittest.TestCase):
             self.assertIn(expected, out)
 
     def test_version(self):
-        self.assertEqual(self.run_cli("--version"), (0, "main.py 0.1.0\n", ""))
+        self.assertEqual(self.run_cli("--version"), (0, "shellgen.py 0.1.0\n", ""))
 
     def test_unknown_flag(self):
         code, out, err = self.run_cli("--invalid")
