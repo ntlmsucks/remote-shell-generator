@@ -1,6 +1,6 @@
 # Supported msfvenom combinations
 
-Reference for the small, fixed basic-shell menu in `main.py`. Confirm with
+Reference for the small, fixed basic-shell menu in `shellgen.py`. Confirm with
 `msfvenom --payload-options -p <payload>` when msfvenom is installed.
 
 | OS choice | Arch choice | Payload choice | msfvenom payload | Required options | Format |
