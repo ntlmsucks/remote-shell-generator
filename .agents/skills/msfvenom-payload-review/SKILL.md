@@ -1,11 +1,11 @@
 ---
 name: msfvenom-payload-review
-description: Verify msfvenom payload names, required options, OS/arch/format mapping, and generated command correctness for main.py; use when changing payload selection or command construction.
+description: Verify msfvenom payload names, required options, OS/arch/format mapping, and generated command correctness for shellgen.py; use when changing payload selection or command construction.
 ---
 
 # msfvenom Payload Review
 
-Use when touching `main.py`'s menu options, payload/option assembly, or printed
+Use when touching `shellgen.py`'s menu options, payload/option assembly, or printed
 command. Speed is this project's primary goal (`VISION.md`): validation exists to
 make the first generated command work, not to add prompts or options to the CLI.
 
@@ -23,7 +23,7 @@ make the first generated command work, not to add prompts or options to the CLI.
 ## Workflow
 
 1. Enumerate every `(OS, architecture, payload type)` combination the menus in
-   `main.py` can produce.
+   `shellgen.py` can produce.
 2. For each combination, check:
    - payload path exists in Metasploit and matches the selected OS/architecture
    - required options are present (`LHOST` + `LPORT` for reverse, `LPORT` only
@@ -40,5 +40,5 @@ make the first generated command work, not to add prompts or options to the CLI.
 4. Verify changes without invoking `msfvenom` by stubbing `input()`,
    `subprocess.run()`, and `fcntl.ioctl()` to exercise each menu branch and
    error path; confirm captured argv matches the printed command.
-5. Report findings with `main.py` line numbers and the smallest fix that makes
+5. Report findings with `shellgen.py` line numbers and the smallest fix that makes
    the combination work. Do not expand the menu or add advanced msfvenom options.
